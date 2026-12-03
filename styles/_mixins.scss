@@ -1,0 +1,48 @@
+$bp-tablet: 768px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin landscape($bp) {
+  @media (min-width: $bp) and (min-aspect-ratio: 1/1) {
+    @content;
+  }
+}
+
+@mixin reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+
+  :global(html[data-static="true"]) & {
+    @content;
+  }
+}
+
+@mixin section-height($vh) {
+  min-height: #{$vh}vh;
+
+  @include reduced {
+    min-height: auto;
+    padding-block: 14vh;
+  }
+}
+
+@mixin heading($size) {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: $size;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+@mixin eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}

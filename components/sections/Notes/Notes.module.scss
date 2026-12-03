@@ -1,0 +1,104 @@
+@use "mixins" as m;
+
+.notes {
+  position: relative;
+  padding-inline: var(--space-gutter);
+  padding-block: 60vh 80vh;
+
+  @include m.reduced {
+    padding-block: 14vh;
+  }
+}
+
+.slot {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-bottom: 6svh;
+
+  @include m.reduced {
+    min-height: auto;
+    margin-bottom: 4rem;
+  }
+
+  @include m.landscape(m.$bp-tablet) {
+    align-items: center;
+    padding-bottom: 0;
+
+    &[data-side="right"] {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, 24rem);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.8);
+
+  > * {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(10px);
+    transition:
+      opacity 1s var(--ease-out),
+      transform 1s var(--ease-out),
+      filter 1s var(--ease-out);
+  }
+
+  > :nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  > :nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  > :nth-child(4) {
+    transition-delay: 0.32s;
+  }
+
+  &[data-visible="true"] > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @include m.reduced {
+    > * {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+  }
+}
+
+.layer {
+  @include m.eyebrow;
+  margin: 1.4rem 0 0.8rem;
+}
+
+.name {
+  @include m.heading(clamp(2.8rem, 6vw, 5rem));
+  margin-bottom: 1.1rem;
+  font-style: italic;
+}
+
+.text {
+  margin: 0;
+  max-width: 20rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

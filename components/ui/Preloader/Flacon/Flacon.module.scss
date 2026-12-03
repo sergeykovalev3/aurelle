@@ -1,0 +1,42 @@
+@use "mixins" as m;
+
+.flacon {
+  width: clamp(8rem, 22vh, 12rem);
+  overflow: visible;
+  filter: drop-shadow(0 0 28px rgba(217, 137, 43, 0.28));
+}
+
+.outline {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s var(--ease-out) forwards;
+
+  @include m.reduced {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+.wave {
+  animation: flow 1.8s linear infinite;
+
+  @include m.reduced {
+    animation: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flow {
+  to {
+    transform: translateX(84px);
+  }
+}

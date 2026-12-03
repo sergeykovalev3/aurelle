@@ -1,0 +1,11 @@
+:root {
+  --color-bg: #0b0a09;
+  --color-surface: #151311;
+  --color-text: #f1ebe2;
+  --color-muted: #a39a8c;
+  --color-accent: #c9a24b;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --space-gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

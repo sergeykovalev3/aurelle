@@ -1,0 +1,86 @@
+@use "mixins" as m;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(50% 45% at 50% 45%, #24170c, var(--color-bg) 75%);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.76, 0, 0.24, 1) 0.45s;
+
+  &[data-lifted="true"] {
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+
+    .content {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(-3rem);
+    }
+  }
+
+  @include m.reduced {
+    transition: clip-path 0.01s;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    transform 0.9s var(--ease-out);
+
+  @include m.reduced {
+    transition: none;
+  }
+}
+
+.mark {
+  display: flex;
+  margin: 2.4rem 0 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-transform: uppercase;
+}
+
+.letter {
+  opacity: 0;
+  animation: rise 1.1s var(--ease-out) forwards;
+
+  @include m.reduced {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+.count {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-accent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.6em);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,145 @@
+@use "mixins" as m;
+
+.hero {
+  position: relative;
+  padding-inline: var(--space-gutter);
+  @include m.section-height(100);
+
+  @include m.reduced {
+    min-height: 100svh;
+    padding-block: 0;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.8rem;
+  min-height: 100svh;
+  padding-bottom: 6vh;
+  max-width: 34rem;
+
+  @media (min-width: m.$bp-tablet) and (orientation: landscape) {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+}
+
+.eyebrow {
+  @include m.eyebrow;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  opacity: 0;
+
+  &::after {
+    content: "";
+    width: 7rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+.title {
+  @include m.heading(clamp(4.5rem, 12vw, 10.5rem));
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+}
+
+.word {
+  display: block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.kind {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: transparent;
+  background: linear-gradient(100deg, var(--color-accent) 40%, #fff3d0 50%, var(--color-accent) 60%) 100% 0 / 300% 100%;
+  background-clip: text;
+  clip-path: inset(0 100% 0 0);
+}
+
+.content[data-revealed="true"] {
+  .eyebrow {
+    animation: fade 1.2s var(--ease-out) 0.7s forwards;
+
+    &::after {
+      animation: draw 1.6s var(--ease-out) 1s forwards;
+    }
+  }
+
+  .letter {
+    animation: letter 1.7s var(--ease-out) forwards;
+  }
+
+  .kind {
+    animation:
+      wipe 1.4s var(--ease-out) 2s forwards,
+      shine 2.6s ease-in-out 2.4s forwards;
+  }
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(0.45em) rotate(7deg) scale(1.15);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wipe {
+  to {
+    clip-path: inset(0 -5% -20% 0);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content .eyebrow,
+  .content .letter {
+    opacity: 1;
+    animation: none;
+  }
+
+  .content .kind {
+    clip-path: none;
+    animation: none;
+  }
+}

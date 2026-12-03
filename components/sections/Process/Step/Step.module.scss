@@ -1,0 +1,121 @@
+@use "mixins" as m;
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding-bottom: 6svh;
+  max-width: 26rem;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.85);
+
+  @include m.landscape(m.$bp-tablet) {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  @include m.reduced {
+    min-height: auto;
+    margin-bottom: 4rem;
+  }
+}
+
+.measure {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0;
+}
+
+.figure {
+  min-width: 2ch;
+  font-family: var(--font-serif);
+  font-size: clamp(7rem, 16vw, 13rem);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 0.8;
+  color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: 1px var(--color-accent);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% 0 no-repeat;
+  background-clip: text;
+  transition: background-size 2s var(--ease-out) 0.2s;
+}
+
+.unit {
+  max-width: 7rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--color-accent);
+}
+
+.rule {
+  height: 1px;
+  margin-block: 2rem 1.6rem;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out);
+}
+
+.name {
+  @include m.heading(clamp(2.2rem, 4vw, 3.2rem));
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  opacity: 0;
+  transition:
+    letter-spacing 1.4s var(--ease-out),
+    opacity 1s var(--ease-out);
+}
+
+.text {
+  max-width: 20rem;
+  margin: 0;
+  line-height: 1.7;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-out) 0.35s;
+}
+
+.step[data-visible="true"] {
+  .figure {
+    background-size: 100% 100%;
+  }
+
+  .rule {
+    transform: none;
+  }
+
+  .name {
+    letter-spacing: 0.12em;
+    opacity: 1;
+  }
+
+  .text {
+    clip-path: inset(0 -10% -20% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step .figure {
+    background-size: 100% 100%;
+    transition: none;
+  }
+
+  .step .rule {
+    transform: none;
+    transition: none;
+  }
+
+  .step .name {
+    opacity: 1;
+    transition: none;
+  }
+
+  .step .text {
+    clip-path: none;
+    transition: none;
+  }
+}

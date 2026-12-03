@@ -1,0 +1,132 @@
+@use "mixins" as m;
+
+.collection {
+  position: relative;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--space-gutter) 4vh;
+  overflow: hidden;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.8s var(--ease-out),
+    visibility 0.5s;
+
+  @include m.reduced {
+    position: static;
+    padding-block: 14vh;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+}
+
+.collection[data-visible="true"] .stage {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.title {
+  @include m.eyebrow;
+  position: absolute;
+  top: max(8vh, 5rem);
+  margin: 0;
+  font-weight: 400;
+}
+
+.count {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.names {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.name {
+  grid-area: 1 / 1;
+  font-family: var(--font-serif);
+  font-size: clamp(3.6rem, 9.5vw, 7.3rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 0.55s ease,
+    filter 0.55s ease;
+
+  &[data-active="true"] {
+    opacity: 1;
+    filter: none;
+    transition:
+      opacity 0.9s ease 0.4s,
+      filter 0.9s ease 0.4s;
+  }
+
+  @include m.reduced {
+    grid-area: auto;
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+}
+
+.details {
+  display: grid;
+}
+
+.detail {
+  grid-area: 1 / 1;
+  margin: 0.6rem 0 0;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+
+  &[data-active="true"] {
+    opacity: 0.85;
+    transition: opacity 0.9s ease 0.55s;
+  }
+
+  @include m.reduced {
+    grid-area: auto;
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+.price {
+  margin-left: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.stops {
+  @include m.reduced {
+    display: none;
+  }
+}
+
+.stop {
+  height: 100svh;
+}

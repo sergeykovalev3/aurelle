@@ -1,0 +1,46 @@
+@use "mixins" as m;
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem var(--space-gutter);
+  mix-blend-mode: difference;
+  pointer-events: none;
+
+  a {
+    pointer-events: auto;
+    color: #f1ebe2;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid #f1ebe2;
+      outline-offset: 6px;
+    }
+  }
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: none;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  @include m.up(m.$bp-tablet) {
+    display: flex;
+  }
+}
